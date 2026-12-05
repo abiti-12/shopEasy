@@ -12,16 +12,6 @@ const paymentRoutes = require("./routes/paymentRoutes");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// ==============================
-// Check Environment Variables
-// ==============================
-
-console.log("CHAPA KEY:", process.env.CHAPA_SECRET_KEY);
-
-// ==============================
-// Connect Database
-// ==============================
-
 connectDB();
 
 // ==============================
@@ -82,10 +72,4 @@ app.get("/payment-success", (req, res) => {
     res.sendFile(path.join(__dirname, "../views/payment-success.html"));
 
 });
-// ==============================
-// Start Server
-// ==============================
-
-app.listen(PORT, () => {
-    console.log(`🚀 Server running on http://localhost:${PORT}`);
-});
+module.exports = app;
